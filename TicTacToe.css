@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    text-align:center;
+    color:white;
+
+    /* 🔥 smooth moving premium background */
+    background: linear-gradient(-45deg,#0a0f1f,#111a3a,#0a2540,#020617);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+/* background animation */
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* heading */
+h1{
+    margin-top:30px;
+    font-size:45px;
+    font-weight:800;
+    letter-spacing:3px;
+    background: linear-gradient(45deg,#38bdf8,#60a5fa);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* center board */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:50px;
+}
+
+/* board */
+.game{
+    display:grid;
+    grid-template-columns: repeat(3,120px);
+    gap:18px;
+    padding:25px;
+    border-radius:25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* boxes */
+.box{
+    height:120px;
+    width:120px;
+    font-size:55px;
+    font-weight:bold;
+    border-radius:18px;
+    border:none;
+    background:#020617;
+    color:#38bdf8;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+.box:hover:not(:disabled){
+    background:#0f172a;
+    transform:scale(1.06);
+    box-shadow:0 0 18px #38bdf8;
+}
+
+/* buttons */
+#reset-btn,#New-btn{
+    margin-top:35px;
+    margin-bottom: 35px;
+    padding:14px 35px;
+    font-size:16px;
+    border:none;
+    border-radius:12px;
+    background: linear-gradient(45deg,#3b82f6,#06b6d4);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:600;
+}
+
+#reset-btn:hover,#New-btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px #38bdf8;
+}
+
+/* winner text */
+.msg{
+    font-size:28px;
+    font-weight:700;
+    margin-top:50px;
+    color:#38bdf8;
+}
+
+.hide{
+    display:none;
+}
